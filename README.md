@@ -4,8 +4,8 @@ Drive a robot with your concentration: a consumer EEG headset streams attention 
 
 ![Arduino](https://img.shields.io/badge/-Arduino-informational) ![Raspberry Pi](https://img.shields.io/badge/-Raspberry%20Pi-informational) ![Python](https://img.shields.io/badge/-Python-informational) ![C++](https://img.shields.io/badge/-C++-informational) ![Bluetooth](https://img.shields.io/badge/-Bluetooth-informational) ![EEG](https://img.shields.io/badge/-EEG-informational)
 
-![Demo](docs/demo.gif)
-<!-- TODO: record a 10–20 s demo and save it as docs/demo.gif -->
+<!-- TODO: record a 10–20 s demo, save it as docs/demo.gif, then add this line here:
+![Demo](docs/demo.gif) -->
 
 ## Overview
 A NeuroSky-based headset (Brainsense / MindWave) outputs ThinkGear packets with eSense *attention* and *meditation* values (0–100) and eye-blink strength. This project parses that binary protocol and maps mental state to motion. Two implementations are included: an **Arduino** version (HC-05 paired to the headset) and a **Raspberry Pi** version (built-in Bluetooth via RFCOMM) that adds blink-to-turn and a live EEG monitor.
@@ -19,7 +19,7 @@ A NeuroSky-based headset (Brainsense / MindWave) outputs ThinkGear packets with 
 
 ## Architecture
 ```mermaid
-flowchart LR
+flowchart TD
   H[EEG headset] -- Bluetooth SPP 57600 --> P[ThinkGear parser]
   P --> S{signal OK?}
   S -- no --> STOP[Stop motors]
